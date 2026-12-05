@@ -43,3 +43,5 @@ UM/**/data/processed/*
 UM/**/models/*
 UM/**/reports/*
 !UM/**/.gitkeep
+.vendor/
+NOD1/**/out/
