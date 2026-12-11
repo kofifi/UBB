@@ -13,7 +13,7 @@ public class CompressionBenchmarks
     [Params("lz", "lzh", "brotli")]
     public string Algorithm;
 
-    [Params("text", "random")]
+    [Params("text", "log", "random")]
     public string Data;
 
     [Params(0, 5, 11)]

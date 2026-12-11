@@ -14,7 +14,7 @@ public class LzCounterBenchmarks
     [Params("scalar", "simd")]
     public string Counter;
 
-    [Params("text", "random")]
+    [Params("text", "log", "repeat", "random")]
     public string Data;
 
     [Params(0, 5, 11)]

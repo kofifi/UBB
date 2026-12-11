@@ -8,7 +8,7 @@ public static class SizeReport
     {
         Console.WriteLine($"{"data",-7} {"algorithm",-7} {"quality",7} {"single",10} {"blocks",10} {"parallel",10}");
 
-        foreach (var data in new[] { "text", "random" })
+        foreach (var data in TestData.Kinds)
         {
             var input = TestData.Create(data);
             foreach (var algorithm in TestData.Algorithms)

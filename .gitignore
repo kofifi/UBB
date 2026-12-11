@@ -45,3 +45,4 @@ UM/**/reports/*
 !UM/**/.gitkeep
 .vendor/
 NOD1/**/out/
+ZTP/**/out/
