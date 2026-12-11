@@ -20,6 +20,16 @@ back exactly the same file.</p>
   <select id="algorithm">
     <option value="brotli">Brotli (.br)</option>
     <option value="lz">LZ (.lzk)</option>
+    <option value="lzh">LZ + Huffman (.lzh)</option>
+  </select>
+</p>
+
+<p>
+  Processing:
+  <select id="mode">
+    <option value="single">Single stream, 1 thread</option>
+    <option value="blocks">128 KB blocks, 1 thread</option>
+    <option value="parallel">128 KB blocks, all cores</option>
   </select>
 </p>
 
@@ -36,11 +46,14 @@ back exactly the same file.</p>
 <div id="result"></div>
 
 <script>
-async function send(mode) {
+async function send(action) {
   var file = document.getElementById("file").files[0];
   var quality = document.getElementById("quality").value;
   var algorithm = document.getElementById("algorithm").value;
-  var extension = algorithm === "lz" ? ".lzk" : ".br";
+  var mode = document.getElementById("mode").value;
+  var extensions = { brotli: ".br", lz: ".lzk", lzh: ".lzh" };
+  var extension = extensions[algorithm];
+  var blockExtension = extension + ".blk";
   var result = document.getElementById("result");
   var btn1 = document.getElementById("btnCompress");
   var btn2 = document.getElementById("btnDecompress");
@@ -55,8 +68,8 @@ async function send(mode) {
   result.innerHTML = "<p>Working, please wait...</p>";
 
   try {
-    var url = "/api/" + mode + "?algorithm=" + algorithm;
-    if (mode === "compress") url = url + "&quality=" + quality;
+    var url = "/api/" + action + "?algorithm=" + algorithm + "&mode=" + mode;
+    if (action === "compress") url = url + "&quality=" + quality;
 
     var response = await fetch(url, { method: "POST", body: file });
 
@@ -72,8 +85,10 @@ async function send(mode) {
     var elapsed = response.headers.get("X-Elapsed-Ms");
 
     var name;
-    if (mode === "compress") {
-      name = file.name + extension;
+    if (action === "compress") {
+      name = file.name + (mode === "single" ? extension : blockExtension);
+    } else if (file.name.endsWith(blockExtension)) {
+      name = file.name.slice(0, -blockExtension.length);
     } else if (file.name.endsWith(extension)) {
       name = file.name.slice(0, -extension.length);
     } else {
@@ -81,7 +96,7 @@ async function send(mode) {
     }
 
     var summary;
-    if (mode === "compress") {
+    if (action === "compress") {
       summary = "Saved: " + (100 - after / before * 100).toFixed(1) + "%";
     } else {
       summary = "Recovered: " + (after / before).toFixed(1) + "x more data";

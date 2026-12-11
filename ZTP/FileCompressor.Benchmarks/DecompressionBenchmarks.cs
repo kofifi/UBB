@@ -10,7 +10,7 @@ public class DecompressionBenchmarks
     private ICompressor compressor;
     private byte[] compressed;
 
-    [Params("lz", "brotli")]
+    [Params("lz", "lzh", "brotli")]
     public string Algorithm;
 
     [Params("text", "random")]

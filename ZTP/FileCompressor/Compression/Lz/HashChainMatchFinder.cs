@@ -1,9 +1,10 @@
+using System.Buffers;
 using System.Buffers.Binary;
 using FileCompressor.Compression.Lz.Matching;
 
 namespace FileCompressor.Compression.Lz;
 
-public class HashChainMatchFinder
+public sealed class HashChainMatchFinder : IDisposable
 {
     private const int NiceMatch = 256;
     private const int MaxOffset = 65535;
@@ -11,17 +12,21 @@ public class HashChainMatchFinder
     private const int HashBits = 16;
 
     private readonly byte[] data;
+    private readonly int end;
     private readonly IMatchLengthCounter counter;
     private readonly int maxAttempts;
-    private readonly int[] head = new int[1 << HashBits];
-    private readonly int[] prev = new int[WindowMask + 1];
+    private readonly int[] head;
+    private readonly int[] prev;
 
-    public HashChainMatchFinder(byte[] data, IMatchLengthCounter counter, int maxAttempts)
+    public HashChainMatchFinder(ArraySegment<byte> segment, IMatchLengthCounter counter, int maxAttempts)
     {
-        this.data = data;
+        data = segment.Array;
+        end = segment.Offset + segment.Count;
         this.counter = counter;
         this.maxAttempts = maxAttempts;
-        Array.Fill(head, -1);
+        head = ArrayPool<int>.Shared.Rent(1 << HashBits);
+        prev = ArrayPool<int>.Shared.Rent(WindowMask + 1);
+        head.AsSpan(0, 1 << HashBits).Fill(-1);
     }
 
     public Match Find(int pos)
@@ -29,7 +34,7 @@ public class HashChainMatchFinder
         int bestLength = 0;
         int bestOffset = 0;
         int candidate = head[Hash(pos)];
-        var current = data.AsSpan(pos);
+        var current = data.AsSpan(pos, end - pos);
 
         for (int attempt = 0; attempt < maxAttempts && candidate >= 0 && pos - candidate <= MaxOffset; attempt++)
         {
@@ -60,6 +65,12 @@ public class HashChainMatchFinder
         int hash = Hash(pos);
         prev[pos & WindowMask] = head[hash];
         head[hash] = pos;
+    }
+
+    public void Dispose()
+    {
+        ArrayPool<int>.Shared.Return(head);
+        ArrayPool<int>.Shared.Return(prev);
     }
 
     private int Hash(int pos)

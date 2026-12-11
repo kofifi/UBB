@@ -2,7 +2,7 @@ using System.Buffers.Binary;
 
 namespace FileCompressor.Compression.Lz;
 
-public class LzBlockWriter
+public class LzBlockWriter : ISequenceWriter
 {
     private readonly MemoryStream output;
 

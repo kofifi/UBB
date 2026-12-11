@@ -1,8 +1,10 @@
 using System.Text;
 using FileCompressor.Compression;
+using FileCompressor.Compression.Blocks;
 using FileCompressor.Compression.Brotli;
 using FileCompressor.Compression.Lz;
 using FileCompressor.Compression.Lz.Matching;
+using FileCompressor.Compression.Lzh;
 
 namespace FileCompressor.Benchmarks;
 
@@ -37,6 +39,21 @@ public static class TestData
         return Encoding.ASCII.GetBytes(text.ToString(0, Size));
     }
 
-    public static ICompressor Compressor(string algorithm) =>
-        algorithm == "lz" ? new LzCompressor(new SimdMatchLengthCounter()) : new BrotliCompressor();
+    public static readonly string[] Algorithms = { "lz", "lzh", "brotli" };
+
+    public static ICompressor Compressor(string algorithm) => algorithm switch
+    {
+        "lz" => new LzCompressor(Parser()),
+        "lzh" => new LzhCompressor(new LzhEncoder(Parser()), new LzhDecoder()),
+        _ => new BrotliCompressor(),
+    };
+
+    public static ICompressor Compressor(string algorithm, ProcessingMode mode) => mode switch
+    {
+        ProcessingMode.Blocks => new BlockCompressor(Compressor(algorithm), new SequentialBlockRunner()),
+        ProcessingMode.Parallel => new BlockCompressor(Compressor(algorithm), new ParallelBlockRunner()),
+        _ => Compressor(algorithm),
+    };
+
+    private static LzParser Parser() => new(new SimdMatchLengthCounter());
 }

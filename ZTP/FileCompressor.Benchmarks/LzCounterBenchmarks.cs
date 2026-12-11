@@ -24,7 +24,7 @@ public class LzCounterBenchmarks
     public void Setup()
     {
         IMatchLengthCounter counter = Counter == "simd" ? new SimdMatchLengthCounter() : new ScalarMatchLengthCounter();
-        compressor = new LzCompressor(counter);
+        compressor = new LzCompressor(new LzParser(counter));
         input = TestData.Create(Data);
     }
 

@@ -10,7 +10,7 @@ public class CompressionBenchmarks
     private ICompressor compressor;
     private byte[] input;
 
-    [Params("lz", "brotli")]
+    [Params("lz", "lzh", "brotli")]
     public string Algorithm;
 
     [Params("text", "random")]
