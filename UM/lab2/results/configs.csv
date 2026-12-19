@@ -1,0 +1,43 @@
+name,estimator,preprocessing,grid,n_candidates,rationale
+AdaBoost,AdaBoostClassifier,brak,"{""model__n_estimators"": [""50"", ""100""], ""model__learning_rate"": [""0.5"", ""1.0""]}",4,Boosting płytkich drzew; drzewa nie wymagają skalowania.
+Bagging,BaggingClassifier,brak,"{""model__n_estimators"": [""10"", ""50""], ""model__max_samples"": [""0.7"", ""1.0""]}",4,Uśrednianie drzew uczonych na próbkach bootstrapowych.
+BernoulliNB,BernoulliNB,StandardScaler,"{""model__alpha"": [""0.1"", ""1.0"", ""10.0""]}",3,Cechy binaryzowane względem średniej po standaryzacji.
+CalibratedLinearSVC,CalibratedClassifierCV,brak,"{""model__method"": [""sigmoid"", ""isotonic""]}",2,Kalibracja prawdopodobieństw LinearSVC; skalowanie wewnątrz kalibracji.
+CategoricalNB,CategoricalNB,KBinsDiscretizer,"{""preprocess__n_bins"": [""3"", ""5""], ""model__alpha"": [""0.5"", ""1.0""]}",4,Cechy ciągłe zamienione na kategorie kwantylowe w Pipeline.
+ComplementNB,ComplementNB,MinMaxScaler(clip),"{""model__alpha"": [""0.1"", ""1.0"", ""10.0""]}",3,Wymaga cech nieujemnych; wariant dydaktyczny.
+DecisionTree,DecisionTreeClassifier,brak,"{""model__max_depth"": [""2"", ""4"", ""None""], ""model__min_samples_leaf"": [""1"", ""3""]}",6,Pojedyncze drzewo; głębokość ogranicza przeuczenie.
+Dummy,DummyClassifier,brak,"{""model__strategy"": [""most_frequent""]}",1,Punkt odniesienia: zawsze najczęstsza klasa.
+ExtraTree,ExtraTreeClassifier,brak,"{""model__max_depth"": [""None"", ""5""], ""model__min_samples_leaf"": [""1"", ""3""]}",4,Pojedyncze drzewo z losowymi podziałami.
+ExtraTrees,ExtraTreesClassifier,brak,"{""model__max_depth"": [""None"", ""5""], ""model__min_samples_leaf"": [""1"", ""3""]}",4,Las drzew z losowymi podziałami.
+GaussianNB,GaussianNB,brak,"{""model__var_smoothing"": [""1e-09"", ""1e-06""]}",2,Rozkład normalny cech w klasach; niezależny od skali.
+GaussianProcess,GaussianProcessClassifier,StandardScaler,"{""model__kernel"": [""1**2 * RBF(length_scale=1)"", ""1**2 * RBF(length_scale=3)""]}",2,Jądro RBF o stałej długości; bez optymalizacji jądra.
+GradientBoosting,GradientBoostingClassifier,brak,"{""model__n_estimators"": [""50"", ""100""], ""model__learning_rate"": [""0.05"", ""0.1""]}",4,Boosting gradientowy drzew.
+HistGradientBoosting,HistGradientBoostingClassifier,brak,"{""model__learning_rate"": [""0.05"", ""0.1""], ""model__max_depth"": [""None"", ""3""]}",4,Boosting na histogramach cech.
+KNeighbors,KNeighborsClassifier,StandardScaler,"{""model__n_neighbors"": [""3"", ""5"", ""9""], ""model__weights"": [""uniform"", ""distance""]}",6,Model odległościowy; skalowanie konieczne.
+LabelPropagation,LabelPropagation,StandardScaler,"{""model__gamma"": [""0.05"", ""0.5""]}",2,Półnadzorowany przy wszystkich etykietach; gamma dobrana do danych po standaryzacji.
+LabelSpreading,LabelSpreading,StandardScaler,"{""model__gamma"": [""0.05"", ""0.5""]}",2,Półnadzorowany przy wszystkich etykietach; gamma dobrana do danych po standaryzacji.
+LDA,LinearDiscriminantAnalysis,StandardScaler,"{""model__shrinkage"": [""None"", ""auto""]}",2,Liniowa analiza dyskryminacyjna z opcjonalnym ściąganiem kowariancji.
+LinearSVC,LinearSVC,StandardScaler,"{""model__C"": [""0.01"", ""0.1"", ""1"", ""10""]}",4,Liniowa SVM.
+LogisticRegression,LogisticRegression,StandardScaler,"{""model__C"": [""0.01"", ""0.1"", ""1"", ""10""]}",4,Prosty model liniowy; punkt odniesienia wśród modeli liniowych.
+MLP,MLPClassifier,StandardScaler,"{""model__hidden_layer_sizes"": [""(20,)"", ""(50,)""], ""model__alpha"": [""0.0001"", ""0.1""]}",4,Sieć neuronowa z jedną warstwą ukrytą; lbfgs dla małego zbioru.
+MultinomialNB,MultinomialNB,MinMaxScaler(clip),"{""model__alpha"": [""0.1"", ""1.0"", ""10.0""]}",3,Wymaga cech nieujemnych; wariant dydaktyczny.
+NearestCentroid,NearestCentroid,StandardScaler,"{""model__shrink_threshold"": [""None"", ""0.5""]}",2,Klasyfikacja do najbliższego środka klasy.
+NuSVC-linear,NuSVC,StandardScaler,"{""model__nu"": [""0.3"", ""0.5""]}",2,Wariant liniowy NuSVC.
+NuSVC-rbf,NuSVC,StandardScaler,"{""model__nu"": [""0.3"", ""0.5""]}",2,Wariant RBF NuSVC.
+OneVsOne,OneVsOneClassifier,StandardScaler,"{""model__estimator__C"": [""0.1"", ""1"", ""10""]}",3,Regresja logistyczna w schemacie jeden-na-jeden.
+OneVsRest,OneVsRestClassifier,StandardScaler,"{""model__estimator__C"": [""0.1"", ""1"", ""10""]}",3,Regresja logistyczna w schemacie jeden-przeciw-reszcie.
+OutputCode,OutputCodeClassifier,StandardScaler,"{""model__estimator__C"": [""0.1"", ""1"", ""10""]}",3,Kody korekcyjne nad regresją logistyczną.
+PassiveAggressive,PassiveAggressiveClassifier,StandardScaler,"{""model__C"": [""0.1"", ""1.0""]}",2,Przestarzały w 1.8; zachowany dla kompletności.
+Perceptron,Perceptron,StandardScaler,"{""model__penalty"": [""None"", ""l2""]}",2,Najprostszy klasyfikator liniowy.
+QDA,QuadraticDiscriminantAnalysis,StandardScaler,"{""model__reg_param"": [""0.0"", ""0.1"", ""0.5""]}",3,Osobna kowariancja dla każdej klasy; regularyzacja dla małej próby.
+RadiusNeighbors,RadiusNeighborsClassifier,StandardScaler,"{""model__radius"": [""3.0"", ""5.0""]}",2,Sąsiedzi w promieniu; brak sąsiadów daje najczęstszą klasę.
+RandomForest,RandomForestClassifier,brak,"{""model__max_depth"": [""None"", ""5""], ""model__min_samples_leaf"": [""1"", ""3""]}",4,Las losowy; drzewa nie wymagają skalowania.
+Ridge,RidgeClassifier,StandardScaler,"{""model__alpha"": [""0.1"", ""1"", ""10"", ""100""]}",4,Klasyfikator liniowy z regularyzacją L2.
+SGD,SGDClassifier,StandardScaler,"{""model__loss"": [""hinge"", ""log_loss""], ""model__alpha"": [""0.0001"", ""0.01""]}",4,Model liniowy uczony metodą stochastycznego spadku gradientu.
+SVC-linear,SVC,StandardScaler,"{""model__C"": [""0.1"", ""1"", ""10""]}",3,SVM z jądrem liniowym.
+SVC-rbf,SVC,StandardScaler,"{""model__C"": [""0.1"", ""1"", ""10""], ""model__gamma"": [""scale"", ""0.01""]}",6,SVM z jądrem RBF.
+SVC-poly,SVC,StandardScaler,"{""model__C"": [""0.1"", ""1"", ""10""]}",3,SVM z jądrem wielomianowym stopnia 3.
+SVC-sigmoid,SVC,StandardScaler,"{""model__C"": [""0.1"", ""1"", ""10""]}",3,SVM z jądrem sigmoidalnym.
+SelfTraining,SelfTrainingClassifier,StandardScaler,"{""model__estimator__C"": [""0.1"", ""1"", ""10""]}",3,Demonstracja API; bez próbek nieetykietowanych redukuje się do LR.
+Stacking,StackingClassifier,brak,"{""model__final_estimator__C"": [""0.1"", ""1.0""]}",2,"Stacking LR, KNN i RF; skalowanie wewnątrz modeli bazowych."
+Voting,VotingClassifier,brak,"{""model__voting"": [""hard"", ""soft""]}",2,"Głosowanie LR, KNN i RF; skalowanie wewnątrz modeli bazowych."

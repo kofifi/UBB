@@ -43,6 +43,9 @@ UM/**/data/processed/*
 UM/**/models/*
 UM/**/reports/*
 !UM/**/.gitkeep
+
+UM/**/smoke_results/
+UM/**/out/
 .vendor/
 NOD1/**/out/
 ZTP/**/out/

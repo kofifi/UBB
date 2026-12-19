@@ -1,0 +1,7 @@
+frozen_order,config,estimator,is_winner,n_test,accuracy,precision_macro,recall_macro,f1_macro,n_errors,final_cv_f1,best_params
+1,LDA,LinearDiscriminantAnalysis,True,36,0.9444444444444444,0.9505494505494506,0.942857142857143,0.9453132832080201,2,1.0,"{""model__shrinkage"": ""None""}"
+2,QDA,QuadraticDiscriminantAnalysis,False,36,1.0,1.0,1.0,1.0,0,0.9935926773455378,"{""model__reg_param"": ""0.1""}"
+3,ExtraTrees,ExtraTreesClassifier,False,36,1.0,1.0,1.0,1.0,0,0.9864965055434836,"{""model__max_depth"": ""None"", ""model__min_samples_leaf"": ""1""}"
+4,GaussianProcess,GaussianProcessClassifier,False,36,1.0,1.0,1.0,1.0,0,0.9864965055434836,"{""model__kernel"": ""1**2 * RBF(length_scale=3)""}"
+5,OneVsOne,OneVsOneClassifier,False,36,0.9722222222222222,0.9777777777777779,0.9666666666666667,0.9709618874773139,1,0.9864965055434836,"{""model__estimator__C"": ""1""}"
+6,Dummy,DummyClassifier,False,36,0.3888888888888889,0.12962962962962962,0.3333333333333333,0.18666666666666668,22,0.19094017094017093,"{""model__strategy"": ""most_frequent""}"

@@ -1,0 +1,45 @@
+api_class,status,configurations,reason
+AdaBoostClassifier,przetestowana,AdaBoost,
+BaggingClassifier,przetestowana,Bagging,
+BernoulliNB,przetestowana,BernoulliNB,Cechy binaryzowane po standaryzacji; utrata informacji.
+CalibratedClassifierCV,przetestowana,CalibratedLinearSVC,Kalibracja LinearSVC; Pipeline wewnątrz kalibracji.
+CategoricalNB,przetestowana,CategoricalNB,Dyskretyzacja w Pipeline.
+ClassifierChain,poza rankingiem,,Zadanie wieloetykietowe; Wine ma jedną etykietę z trzech klas.
+ComplementNB,przetestowana,ComplementNB,"MinMax [0, 1]; wariant dydaktyczny."
+DecisionTreeClassifier,przetestowana,DecisionTree,
+DummyClassifier,przetestowana,Dummy,Punkt odniesienia.
+ExtraTreeClassifier,przetestowana,ExtraTree,
+ExtraTreesClassifier,przetestowana,ExtraTrees,
+FixedThresholdClassifier,poza rankingiem,,Próg klasyfikacji binarnej; Wine ma trzy klasy.
+GaussianNB,przetestowana,GaussianNB,
+GaussianProcessClassifier,przetestowana,GaussianProcess,"Jądro RBF, bez optymalizacji jądra."
+GradientBoostingClassifier,przetestowana,GradientBoosting,
+HistGradientBoostingClassifier,przetestowana,HistGradientBoosting,
+KNeighborsClassifier,przetestowana,KNeighbors,
+LabelPropagation,przetestowana,LabelPropagation,Wszystkie etykiety dostępne.
+LabelSpreading,przetestowana,LabelSpreading,Wszystkie etykiety dostępne.
+LinearDiscriminantAnalysis,przetestowana,LDA,
+LinearSVC,przetestowana,LinearSVC,
+LogisticRegression,przetestowana,LogisticRegression,
+LogisticRegressionCV,poza rankingiem,,Wewnętrzny dobór C; reprezentuje go Pipeline + GridSearchCV.
+MLPClassifier,przetestowana,MLP,Solver lbfgs.
+MultiOutputClassifier,poza rankingiem,,Wiele zmiennych docelowych; Wine ma jedną.
+MultinomialNB,przetestowana,MultinomialNB,"MinMax [0, 1]; wariant dydaktyczny."
+NearestCentroid,przetestowana,NearestCentroid,
+NuSVC,przetestowana,"NuSVC-linear, NuSVC-rbf",Warianty liniowy i RBF.
+OneVsOneClassifier,przetestowana,OneVsOne,
+OneVsRestClassifier,przetestowana,OneVsRest,
+OutputCodeClassifier,przetestowana,OutputCode,
+PassiveAggressiveClassifier,przetestowana,PassiveAggressive,Przestarzały w 1.8; zachowany dla kompletności.
+Perceptron,przetestowana,Perceptron,
+QuadraticDiscriminantAnalysis,przetestowana,QDA,
+RadiusNeighborsClassifier,przetestowana,RadiusNeighbors,Brak sąsiadów: najczęstsza klasa treningowa.
+RandomForestClassifier,przetestowana,RandomForest,
+RidgeClassifier,przetestowana,Ridge,
+RidgeClassifierCV,poza rankingiem,,Wewnętrzny dobór alpha; reprezentuje go Pipeline + GridSearchCV.
+SGDClassifier,przetestowana,SGD,
+SVC,przetestowana,"SVC-linear, SVC-rbf, SVC-poly, SVC-sigmoid","Jądra liniowe, RBF, wielomianowe i sigmoidalne."
+SelfTrainingClassifier,przetestowana,SelfTraining,Brak próbek bez etykiet; redukuje się do modelu bazowego.
+StackingClassifier,przetestowana,Stacking,Pipeline w modelach bazowych.
+TunedThresholdClassifierCV,poza rankingiem,,Optymalizacja progu binarnego; Wine ma trzy klasy.
+VotingClassifier,przetestowana,Voting,Głosowanie twarde i miękkie.

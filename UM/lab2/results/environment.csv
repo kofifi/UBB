@@ -1,0 +1,10 @@
+item,value
+python,3.13.5
+scikit-learn,1.8.0
+numpy,2.3.5
+pandas,2.2.3
+platform,Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.41
+processor,x86_64
+jobs,4
+git_commit,83dcbc8
+run_date,2026-12-12T11:21:18

@@ -1,0 +1,52 @@
+{\scriptsize
+\begin{longtable}{|p{0.17\textwidth}|p{0.25\textwidth}|p{0.13\textwidth}|p{0.3\textwidth}|r|}
+\hline
+Nazwa & Estymator & Preprocessing & Siatka parametrów & Kand. \\
+\hline
+\endhead
+AdaBoost & \texttt{AdaBoostClassifier} & brak & n\_estimators: 50, 100; learning\_rate: 0.5, 1.0 & 4 \\
+Bagging & \texttt{BaggingClassifier} & brak & n\_estimators: 10, 50; max\_samples: 0.7, 1.0 & 4 \\
+BernoulliNB & \texttt{BernoulliNB} & StandardScaler & alpha: 0.1, 1.0, 10.0 & 3 \\
+CalibratedLinearSVC & \texttt{CalibratedClassifierCV} & brak & method: sigmoid, isotonic & 2 \\
+CategoricalNB & \texttt{CategoricalNB} & KBinsDiscretizer & n\_bins: 3, 5; alpha: 0.5, 1.0 & 4 \\
+ComplementNB & \texttt{ComplementNB} & MinMaxScaler(clip) & alpha: 0.1, 1.0, 10.0 & 3 \\
+DecisionTree & \texttt{DecisionTreeClassifier} & brak & max\_depth: 2, 4, None; min\_samples\_leaf: 1, 3 & 6 \\
+Dummy & \texttt{DummyClassifier} & brak & strategy: most\_frequent & 1 \\
+ExtraTree & \texttt{ExtraTreeClassifier} & brak & max\_depth: None, 5; min\_samples\_leaf: 1, 3 & 4 \\
+ExtraTrees & \texttt{ExtraTreesClassifier} & brak & max\_depth: None, 5; min\_samples\_leaf: 1, 3 & 4 \\
+GaussianNB & \texttt{GaussianNB} & brak & var\_smoothing: 1e-09, 1e-06 & 2 \\
+GaussianProcess & \texttt{GaussianProcessClassifier} & StandardScaler & kernel: 1**2 * RBF(length\_scale=1), 1**2 * RBF(length\_scale=3) & 2 \\
+GradientBoosting & \texttt{GradientBoostingClassifier} & brak & n\_estimators: 50, 100; learning\_rate: 0.05, 0.1 & 4 \\
+HistGradientBoosting & \texttt{HistGradientBoostingClassifier} & brak & learning\_rate: 0.05, 0.1; max\_depth: None, 3 & 4 \\
+KNeighbors & \texttt{KNeighborsClassifier} & StandardScaler & n\_neighbors: 3, 5, 9; weights: uniform, distance & 6 \\
+LabelPropagation & \texttt{LabelPropagation} & StandardScaler & gamma: 0.05, 0.5 & 2 \\
+LabelSpreading & \texttt{LabelSpreading} & StandardScaler & gamma: 0.05, 0.5 & 2 \\
+LDA & \texttt{LinearDiscriminantAnalysis} & StandardScaler & shrinkage: None, auto & 2 \\
+LinearSVC & \texttt{LinearSVC} & StandardScaler & C: 0.01, 0.1, 1, 10 & 4 \\
+LogisticRegression & \texttt{LogisticRegression} & StandardScaler & C: 0.01, 0.1, 1, 10 & 4 \\
+MLP & \texttt{MLPClassifier} & StandardScaler & hidden\_layer\_sizes: (20,), (50,); alpha: 0.0001, 0.1 & 4 \\
+MultinomialNB & \texttt{MultinomialNB} & MinMaxScaler(clip) & alpha: 0.1, 1.0, 10.0 & 3 \\
+NearestCentroid & \texttt{NearestCentroid} & StandardScaler & shrink\_threshold: None, 0.5 & 2 \\
+NuSVC-linear & \texttt{NuSVC} & StandardScaler & nu: 0.3, 0.5 & 2 \\
+NuSVC-rbf & \texttt{NuSVC} & StandardScaler & nu: 0.3, 0.5 & 2 \\
+OneVsOne & \texttt{OneVsOneClassifier} & StandardScaler & C: 0.1, 1, 10 & 3 \\
+OneVsRest & \texttt{OneVsRestClassifier} & StandardScaler & C: 0.1, 1, 10 & 3 \\
+OutputCode & \texttt{OutputCodeClassifier} & StandardScaler & C: 0.1, 1, 10 & 3 \\
+PassiveAggressive & \texttt{PassiveAggressiveClassifier} & StandardScaler & C: 0.1, 1.0 & 2 \\
+Perceptron & \texttt{Perceptron} & StandardScaler & penalty: None, l2 & 2 \\
+QDA & \texttt{QuadraticDiscriminantAnalysis} & StandardScaler & reg\_param: 0.0, 0.1, 0.5 & 3 \\
+RadiusNeighbors & \texttt{RadiusNeighborsClassifier} & StandardScaler & radius: 3.0, 5.0 & 2 \\
+RandomForest & \texttt{RandomForestClassifier} & brak & max\_depth: None, 5; min\_samples\_leaf: 1, 3 & 4 \\
+Ridge & \texttt{RidgeClassifier} & StandardScaler & alpha: 0.1, 1, 10, 100 & 4 \\
+SGD & \texttt{SGDClassifier} & StandardScaler & loss: hinge, log\_loss; alpha: 0.0001, 0.01 & 4 \\
+SVC-linear & \texttt{SVC} & StandardScaler & C: 0.1, 1, 10 & 3 \\
+SVC-rbf & \texttt{SVC} & StandardScaler & C: 0.1, 1, 10; gamma: scale, 0.01 & 6 \\
+SVC-poly & \texttt{SVC} & StandardScaler & C: 0.1, 1, 10 & 3 \\
+SVC-sigmoid & \texttt{SVC} & StandardScaler & C: 0.1, 1, 10 & 3 \\
+SelfTraining & \texttt{SelfTrainingClassifier} & StandardScaler & C: 0.1, 1, 10 & 3 \\
+Stacking & \texttt{StackingClassifier} & brak & C: 0.1, 1.0 & 2 \\
+Voting & \texttt{VotingClassifier} & brak & voting: hard, soft & 2 \\
+\textbf{Razem} &  &  &  & \textbf{132} \\
+\hline
+\end{longtable}
+}

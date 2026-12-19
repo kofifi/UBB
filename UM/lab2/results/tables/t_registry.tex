@@ -1,0 +1,53 @@
+{\small
+\begin{longtable}{|p{0.32\textwidth}|p{0.15\textwidth}|p{0.43\textwidth}|}
+\hline
+Klasa API & Status & Konfiguracje / uzasadnienie \\
+\hline
+\endhead
+\texttt{AdaBoostClassifier} & przetestowana & AdaBoost \\
+\texttt{BaggingClassifier} & przetestowana & Bagging \\
+\texttt{BernoulliNB} & przetestowana & BernoulliNB; Cechy binaryzowane po standaryzacji; utrata informacji. \\
+\texttt{CalibratedClassifierCV} & przetestowana & CalibratedLinearSVC; Kalibracja LinearSVC; Pipeline wewnątrz kalibracji. \\
+\texttt{CategoricalNB} & przetestowana & CategoricalNB; Dyskretyzacja w Pipeline. \\
+\texttt{ClassifierChain} & poza rankingiem & Zadanie wieloetykietowe; Wine ma jedną etykietę z trzech klas. \\
+\texttt{ComplementNB} & przetestowana & ComplementNB; MinMax [0, 1]; wariant dydaktyczny. \\
+\texttt{DecisionTreeClassifier} & przetestowana & DecisionTree \\
+\texttt{DummyClassifier} & przetestowana & Dummy; Punkt odniesienia. \\
+\texttt{ExtraTreeClassifier} & przetestowana & ExtraTree \\
+\texttt{ExtraTreesClassifier} & przetestowana & ExtraTrees \\
+\texttt{FixedThresholdClassifier} & poza rankingiem & Próg klasyfikacji binarnej; Wine ma trzy klasy. \\
+\texttt{GaussianNB} & przetestowana & GaussianNB \\
+\texttt{GaussianProcessClassifier} & przetestowana & GaussianProcess; Jądro RBF, bez optymalizacji jądra. \\
+\texttt{GradientBoostingClassifier} & przetestowana & GradientBoosting \\
+\texttt{HistGradientBoostingClassifier} & przetestowana & HistGradientBoosting \\
+\texttt{KNeighborsClassifier} & przetestowana & KNeighbors \\
+\texttt{LabelPropagation} & przetestowana & LabelPropagation; Wszystkie etykiety dostępne. \\
+\texttt{LabelSpreading} & przetestowana & LabelSpreading; Wszystkie etykiety dostępne. \\
+\texttt{LinearDiscriminantAnalysis} & przetestowana & LDA \\
+\texttt{LinearSVC} & przetestowana & LinearSVC \\
+\texttt{LogisticRegression} & przetestowana & LogisticRegression \\
+\texttt{LogisticRegressionCV} & poza rankingiem & Wewnętrzny dobór C; reprezentuje go Pipeline + GridSearchCV. \\
+\texttt{MLPClassifier} & przetestowana & MLP; Solver lbfgs. \\
+\texttt{MultiOutputClassifier} & poza rankingiem & Wiele zmiennych docelowych; Wine ma jedną. \\
+\texttt{MultinomialNB} & przetestowana & MultinomialNB; MinMax [0, 1]; wariant dydaktyczny. \\
+\texttt{NearestCentroid} & przetestowana & NearestCentroid \\
+\texttt{NuSVC} & przetestowana & NuSVC-linear, NuSVC-rbf; Warianty liniowy i RBF. \\
+\texttt{OneVsOneClassifier} & przetestowana & OneVsOne \\
+\texttt{OneVsRestClassifier} & przetestowana & OneVsRest \\
+\texttt{OutputCodeClassifier} & przetestowana & OutputCode \\
+\texttt{PassiveAggressiveClassifier} & przetestowana & PassiveAggressive; Przestarzały w 1.8; zachowany dla kompletności. \\
+\texttt{Perceptron} & przetestowana & Perceptron \\
+\texttt{QuadraticDiscriminantAnalysis} & przetestowana & QDA \\
+\texttt{RadiusNeighborsClassifier} & przetestowana & RadiusNeighbors; Brak sąsiadów: najczęstsza klasa treningowa. \\
+\texttt{RandomForestClassifier} & przetestowana & RandomForest \\
+\texttt{RidgeClassifier} & przetestowana & Ridge \\
+\texttt{RidgeClassifierCV} & poza rankingiem & Wewnętrzny dobór alpha; reprezentuje go Pipeline + GridSearchCV. \\
+\texttt{SGDClassifier} & przetestowana & SGD \\
+\texttt{SVC} & przetestowana & SVC-linear, SVC-rbf, SVC-poly, SVC-sigmoid; Jądra liniowe, RBF, wielomianowe i sigmoidalne. \\
+\texttt{SelfTrainingClassifier} & przetestowana & SelfTraining; Brak próbek bez etykiet; redukuje się do modelu bazowego. \\
+\texttt{StackingClassifier} & przetestowana & Stacking; Pipeline w modelach bazowych. \\
+\texttt{TunedThresholdClassifierCV} & poza rankingiem & Optymalizacja progu binarnego; Wine ma trzy klasy. \\
+\texttt{VotingClassifier} & przetestowana & Voting; Głosowanie twarde i miękkie. \\
+\hline
+\end{longtable}
+}

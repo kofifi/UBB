@@ -1,0 +1,14 @@
+{
+  "winner": "LDA",
+  "selected_in_order": [
+    "LDA",
+    "QDA",
+    "ExtraTrees",
+    "GaussianProcess",
+    "OneVsOne",
+    "Dummy"
+  ],
+  "rule": "f1_macro desc, accuracy desc, config asc",
+  "frozen_at": "2026-12-12T11:23:03",
+  "git_commit": "83dcbc8"
+}
