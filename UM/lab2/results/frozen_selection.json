@@ -9,6 +9,6 @@
     "Dummy"
   ],
   "rule": "f1_macro desc, accuracy desc, config asc",
-  "frozen_at": "2026-12-12T11:23:03",
-  "git_commit": "83dcbc8"
+  "frozen_at": "2026-12-19T12:08:47",
+  "git_commit": "74b27b5"
 }
